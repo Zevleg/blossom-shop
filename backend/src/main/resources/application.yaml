@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: blossom-shop
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/blossom}
+    username: ${DB_USER:blossom}
+    password: ${DB_PASSWORD:blossom}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_batch_fetch_size: 50
+
+server:
+  error:
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+app:
+  security:
+    jwt:
+      # Development default only. Always override JWT_SECRET outside local development.
+      secret: ${JWT_SECRET:dev-only-secret-change-me-0123456789abcdef}
+      issuer: blossom-shop
+      expiration: ${JWT_EXPIRATION:2h}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  seed:
+    enabled: ${SEED_ENABLED:true}
+    admin-email: ${SEED_ADMIN_EMAIL:admin@blossom.com}
+    admin-password: ${SEED_ADMIN_PASSWORD:Admin12345}
